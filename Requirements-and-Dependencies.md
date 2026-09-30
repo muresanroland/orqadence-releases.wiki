@@ -12,7 +12,7 @@ Orqadence is one binary, `orqa`, that drives other tools. Nothing is bundled: ea
 
 ## Required tools
 
-### herdr
+### <img src="https://www.google.com/s2/favicons?domain=herdr.dev&sz=64" alt="herdr" width="22" align="top"> herdr
 
 Runs every agent in a visible pane. Orqadence must be started from a pane inside herdr: the preflight checks that `HERDR_ENV` is `1`, which herdr sets in its panes. Each Ticket gets its own herdr tab with one pane per Stage.
 
@@ -24,7 +24,7 @@ Homebrew, Nix and manual installs are in herdr's docs at https://herdr.dev/docs/
 
 `orqa init` also offers to install **herdr's integration** for `claude` and `codex` (`herdr integration install <app>`). It writes a hook script and registers it in the App's settings so herdr learns each session's id. Without it, `/continue` cannot resume a Stage's session by id and starts that Stage fresh.
 
-### beads (`bd`)
+### <img src="https://github.com/gastownhall.png?size=44" alt="beads" width="22" align="top"> beads (`bd`)
 
 The issue tracker. The Epic and its Tickets are beads issues; Orqadence reads them with `bd` and closes each Ticket when its PR merges.
 
@@ -44,7 +44,7 @@ bd init
 
 `orqa init` offers to run `bd init` for you when the repo has no workspace. Beads keeps its data in a local Dolt database; no separate Dolt install is needed.
 
-### git
+### <img src="https://github.com/git.png?size=44" alt="git" width="22" align="top"> git
 
 Branches and worktrees. Every Ticket runs in a worktree under `.orqadence-local/worktrees/` on its own branch. The repo needs a remote on GitHub, checked at preflight:
 
@@ -52,7 +52,7 @@ Branches and worktrees. Every Ticket runs in a worktree under `.orqadence-local/
 git remote add origin git@github.com:<owner>/<repo>.git
 ```
 
-### GitHub CLI (`gh`)
+### <img src="https://github.com/cli.png?size=44" alt="GitHub CLI" width="22" align="top"> GitHub CLI (`gh`)
 
 Opens pull requests, polls them for merges every 30 seconds, and reads review comments for `/address`.
 
@@ -63,7 +63,7 @@ gh auth login
 
 Preflight checks `gh auth status`.
 
-### Claude Code (`claude`)
+### <img src="https://github.com/anthropics.png?size=44" alt="Claude Code" width="22" align="top"> Claude Code (`claude`)
 
 The default App for Implement, the Debate's Moderator and side A, Fix and Address. Requires a Pro, Max, Team, Enterprise or Console account.
 
@@ -79,7 +79,7 @@ Run `claude` once and follow the browser prompt to log in. Check with `claude --
 
 **Plugin warning**: preflight warns when the `superpowers` Claude Code plugin is enabled, because its SessionStart hook can stall Stages. Disable it in `claude` with `/plugin` while running Orqadence.
 
-### Codex CLI (`codex`)
+### <img src="https://github.com/openai.png?size=44" alt="Codex CLI" width="22" align="top"> Codex CLI (`codex`)
 
 The default App for the Review and the Debate's side B. On codex only Implement, the Review, the Review's fallback and the Debate sides can run; the Moderator, Fix and Address stay on another App.
 
@@ -93,7 +93,7 @@ Run `codex` and pick **Sign in with ChatGPT**, or configure an API key as its do
 
 ## Optional tools
 
-### TypeSafe API key
+### <img src="https://www.google.com/s2/favicons?domain=typesafe.ai&sz=64" alt="TypeSafe" width="22" align="top"> TypeSafe API key
 
 With a key, a typed model ("the Judgment") approves plans that cover the Ticket, decides what to do with a stuck session, and settles Findings the Debate's two sides still dispute. Without it, Orqadence works the same but asks you instead: every plan and every stuck session becomes a Question in the Shell, and a disputed Finding is skipped and listed on the PR.
 
@@ -111,16 +111,16 @@ Any Stage can be moved to another agent CLI on the Apps and Stage pages of `/con
 
 | App | Binary | Install |
 |---|---|---|
-| `claude` | `claude` | above |
-| `codex` | `codex` | above |
-| `pi` | `pi` | `npm install -g @mariozechner/pi-coding-agent` |
-| `opencode` | `opencode` | `curl -fsSL https://opencode.ai/install \| bash` |
-| `copilot` | `copilot` | `npm install -g @github/copilot` |
-| `cursor` | `cursor-agent` | `curl https://cursor.com/install -fsS \| bash` |
+| <img src="https://github.com/anthropics.png?size=44" alt="" width="22" align="top"> `claude` | `claude` | above |
+| <img src="https://github.com/openai.png?size=44" alt="" width="22" align="top"> `codex` | `codex` | above |
+| <img src="https://github.com/badlogic.png?size=44" alt="" width="22" align="top"> `pi` | `pi` | `npm install -g @mariozechner/pi-coding-agent` |
+| <img src="https://www.google.com/s2/favicons?domain=opencode.ai&sz=64" alt="" width="22" align="top"> `opencode` | `opencode` | `curl -fsSL https://opencode.ai/install \| bash` |
+| <img src="https://github.com/github.png?size=44" alt="" width="22" align="top"> `copilot` | `copilot` | `npm install -g @github/copilot` |
+| <img src="https://github.com/getcursor.png?size=44" alt="" width="22" align="top"> `cursor` | `cursor-agent` | `curl https://cursor.com/install -fsS \| bash` |
 
 Check each App's own docs for the current install command and login; the table is a starting point.
 
-### Moshi (On call)
+### <img src="https://www.google.com/s2/favicons?domain=getmoshi.app&sz=64" alt="Moshi" width="22" align="top"> Moshi (On call)
 
 Rings your phone when a Question has waited unanswered. See [[On Call]].
 
@@ -129,9 +129,9 @@ Rings your phone when a Question has waited unanswered. See [[On Call]].
 3. Give it to `orqa init` when asked "Ring your phone through Moshi when a Question waits?", or type it on the On call page of `/config`, or set `MOSHI_WEBHOOK_TOKEN` in the environment.
 4. On the On call page of `/config`, pick "Send a test push".
 
-To answer from the phone you SSH into the Mac (System Settings > General > Sharing > Remote Login) and attach to herdr. Away from home, put both devices on a [Tailscale](https://tailscale.com) tailnet.
+To answer from the phone you SSH into the Mac (System Settings > General > Sharing > Remote Login) and attach to herdr. Away from home, put both devices on a <img src="https://github.com/tailscale.png?size=44" alt="Tailscale" width="22" align="top"> [Tailscale](https://tailscale.com) tailnet.
 
-### graphify (coming)
+### <img src="https://www.google.com/s2/favicons?domain=pypi.org&sz=64" alt="graphify" width="22" align="top"> graphify (coming)
 
 The planned [[Graphify]] feature keeps a code graph of the Target repo. `orqa init` will offer to install it; by hand:
 
