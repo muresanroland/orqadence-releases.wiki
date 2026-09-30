@@ -1,4 +1,6 @@
-# Orqadence
+<p align="center">
+  <img src="https://raw.githubusercontent.com/muresanroland/orqadence/main/assets/brand/orqadence-banner.gif" alt="Orqadence — terminal orchestrator" width="640">
+</p>
 
 Orqadence drives a [beads](https://github.com/gastownhall/beads) Epic through a fixed multi-agent pipeline, from Tickets to open pull requests, with every agent visible in [herdr](https://herdr.dev).
 
