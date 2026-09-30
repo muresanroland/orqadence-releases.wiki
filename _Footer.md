@@ -1,5 +1,3 @@
----
-
 <p align="center">
   <img src="https://raw.githubusercontent.com/muresanroland/orqadence/main/assets/brand/orqadence-mark-256.png" alt="" width="24"><br>
   <a href="https://github.com/muresanroland/orqadence">Repository</a> ·
