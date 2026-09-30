@@ -63,7 +63,7 @@ gh auth login
 
 Preflight checks `gh auth status`.
 
-### <img src="https://github.com/anthropics.png?size=44" alt="Claude Code" width="22" align="top"> Claude Code (`claude`)
+### <img src="https://www.google.com/s2/favicons?domain=code.claude.com&sz=64" alt="Claude Code" width="22" align="top"> Claude Code (`claude`)
 
 The default App for Implement, the Debate's Moderator and side A, Fix and Address. Requires a Pro, Max, Team, Enterprise or Console account.
 
@@ -111,7 +111,7 @@ Any Stage can be moved to another agent CLI on the Apps and Stage pages of `/con
 
 | App | Binary | Install |
 |---|---|---|
-| <img src="https://github.com/anthropics.png?size=44" alt="" width="22" align="top"> `claude` | `claude` | above |
+| <img src="https://www.google.com/s2/favicons?domain=code.claude.com&sz=64" alt="" width="22" align="top"> `claude` | `claude` | above |
 | <img src="https://github.com/openai.png?size=44" alt="" width="22" align="top"> `codex` | `codex` | above |
 | <img src="https://github.com/badlogic.png?size=44" alt="" width="22" align="top"> `pi` | `pi` | `npm install -g @mariozechner/pi-coding-agent` |
 | <img src="https://www.google.com/s2/favicons?domain=opencode.ai&sz=64" alt="" width="22" align="top"> `opencode` | `opencode` | `curl -fsSL https://opencode.ai/install \| bash` |
