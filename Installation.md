@@ -5,13 +5,13 @@ Install the tools in [[Requirements and Dependencies]] first. Then install `orqa
 ## Install the release binary
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/muresanroland/orqadence/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/muresanroland/orqadence-releases/main/install.sh | sh
 ```
 
 This downloads the latest release for your platform (macOS Apple Silicon or Linux x86_64) as `~/.local/bin/orqa`. Set `ORQADENCE_INSTALL_DIR` to install somewhere else:
 
 ```bash
-ORQADENCE_INSTALL_DIR=/opt/bin curl -fsSL https://raw.githubusercontent.com/muresanroland/orqadence/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/muresanroland/orqadence-releases/main/install.sh | ORQADENCE_INSTALL_DIR=/opt/bin sh
 ```
 
 Keep that directory writable by you and on your `PATH`: the binary updates itself in place. Check:
@@ -27,25 +27,6 @@ Updates are automatic. A release build checks GitHub Releases each time the Shel
 The same check refreshes the prices of the models in use from LiteLLM's public catalog, kept in `.orqadence-local/prices.json` for the cost column of the Epic summary.
 
 There is nothing to run by hand. To force a reinstall, run the install script again.
-
-## Build from source
-
-For other platforms, or to run a development build:
-
-```bash
-cargo install --git https://github.com/muresanroland/orqadence
-```
-
-Needs Rust 1.89 or newer. A source build reports a `-dev` version and never checks for updates.
-
-From a checkout:
-
-```bash
-cargo build --release      # target/release/orqa
-cargo test
-```
-
-The shipped skills are compiled into the binary with `include_str!`, so a source build carries the skills of its checkout.
 
 ## Commands
 

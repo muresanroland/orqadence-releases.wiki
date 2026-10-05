@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/muresanroland/orqadence/main/assets/brand/orqadence-banner.gif" alt="Orqadence — terminal orchestrator" width="640">
+  <img src="https://raw.githubusercontent.com/muresanroland/orqadence-releases/main/assets/brand/orqadence-banner.gif" alt="Orqadence — terminal orchestrator" width="640">
 </p>
 
 Orqadence drives a [beads](https://github.com/gastownhall/beads) Epic through a fixed multi-agent pipeline, from Tickets to open pull requests, with every agent visible in [herdr](https://herdr.dev).
@@ -18,7 +18,7 @@ You drive all of it from the **Shell**, a full-terminal screen that `orqa` opens
 ## Start here
 
 1. [[Requirements and Dependencies]]: every tool Orqadence needs, how to install and log in to each.
-2. [[Installation]]: install `orqa`, updates, building from source.
+2. [[Installation]]: install `orqa` and updates.
 3. [[Setting Up a Target Repo]]: `orqa init` in the repository you want worked on.
 4. [[Running an Epic]]: create an Epic and its Tickets, open the Shell, watch, merge.
 
@@ -50,6 +50,6 @@ The [[Roadmap]] lists the planned features, each specified as a beads Epic in th
 
 ## Links
 
-- Repository: https://github.com/muresanroland/orqadence
-- Releases: https://github.com/muresanroland/orqadence/releases
+- Repository: https://github.com/muresanroland/orqadence-releases
+- Releases: https://github.com/muresanroland/orqadence-releases/releases
 - License: PolyForm Noncommercial 1.0.0. Free for personal, hobby, research and nonprofit use. Commercial use needs a separate license; contact [@muresanroland](https://github.com/muresanroland).

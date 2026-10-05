@@ -7,7 +7,7 @@ Orqadence is one binary, `orqa`, that drives other tools. Nothing is bundled: ea
 | | |
 |---|---|
 | Release binaries | macOS on Apple Silicon (`aarch64-apple-darwin`), Linux x86_64 (`x86_64-unknown-linux-gnu`) |
-| Other platforms | Build from source with Rust 1.89 or newer (see [[Installation]]); a source build never self-updates |
+| Other platforms | Not supported yet |
 | Terminal | Any terminal that runs herdr; the Shell is a full-screen terminal UI with mouse-wheel scrolling |
 
 ## Required tools
