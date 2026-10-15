@@ -4,11 +4,11 @@ On call lets a run go on while you are away from the desk. Your phone rings when
 
 ## What On call does
 
-When a Question has waited 5 minutes unanswered, the Shell goes On call and rings your phone through [Moshi](https://getmoshi.app). The minutes are set on the On call page of `/config`. When On call starts, every Question already waiting is pushed once. While it is on, every Question after it and the end of the run are pushed to the phone at once. The status row shows ON CALL.
+When a Question has waited 5 minutes unanswered, the Shell goes On call and rings your phone through [Moshi](https://getmoshi.app). The minutes are set on the On call page of `/config`. When On call starts, every Question already waiting, and every PR that MERGE TO UNBLOCK lists, is pushed once. While it is on, every Question after it, every PR that joins MERGE TO UNBLOCK and the end of the run are pushed to the phone at once. A PR joins MERGE TO UNBLOCK once its Rebase and PR comments are done and a Ticket waits on its merge. The status row shows ON CALL.
 
 You answer in the Shell, from the phone over SSH. Answering any Question ends On call. The next Question rings only after it has itself waited the minutes.
 
-Nothing parks for On call: a Stage's question waits and rings. `/away` wins: turning Away on ends On call, and under Away nothing rings and the Shell never goes On call. On call is off each time the Shell opens, and stays off while it has no token.
+Nothing parks for On call: a Stage's question waits and rings. `/away` wins: turning Away on ends On call, and under Away nothing rings and the Shell never goes On call. On call is off each time the Shell opens, and stays off while it has no token. See [[Questions]].
 
 Nothing rings if the Mac sleeps or the Shell is closed: the Shell is what pushes.
 
@@ -16,8 +16,7 @@ Nothing rings if the Mac sleeps or the Shell is closed: the Shell is what pushes
 
 1. Install the Moshi app on your phone.
 2. In Moshi, open Settings > Notifications and copy the webhook token.
-3. Give the token to Orqadence, one of three ways:
-   - `orqa init` asks "Ring your phone through Moshi when a Question waits?". Say yes and paste the token.
+3. Give the token to Orqadence, one of two ways:
    - In the Shell, open `/config`, go to the On call page and type the token.
    - Set `MOSHI_WEBHOOK_TOKEN` in the environment the Shell runs in (wins over the saved token).
 4. On the On call page of `/config`, pick "Send a test push". The phone should ring almost at once.

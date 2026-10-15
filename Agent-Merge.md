@@ -1,35 +1,53 @@
-# Agent Merge (coming)
+# Agent Merge
 
-> Planned: Epic `harness-72t`, 8 Tickets, after [[Ticket Labels and Extra Review]], [[Release]] and [[Rebase and Address PR Comments]]. Decision: ADR 0007, superseding ADR 0002's human-only merge. See the [[Roadmap]].
-
-Today every PR is merged by a human, and the skills say so ("You never merge"). **Agent merge** is the Target repo's switch that lets the Orchestrator merge a Ticket's PR itself, once Address PR comments' flow has finished on a quiet head:
+By default you merge every PR. **Agent merge** is the Target repo's switch that lets the Orchestrator merge a Ticket's PR itself, once Address PR comments' flow has finished on a quiet head:
 
 - checks green;
 - the repo's review bots done;
 - every PR comment fixed or answered.
 
-Anything still open (an open PR comment, a silent bot after `bot_wait`) is a Question: **merge** or **park**. Under Away the Question is put to TypeSafe. A refused merge parks the Ticket. Never by a Stage session: only the Orchestrator merges, with the repo's merge method.
+It is off by default, and only works with Address PR comments opened by themselves (`address_pr_comments_auto`). Only the Orchestrator merges, with the repo's merge method; a Stage session never does. A merged Ticket closes, and the Tickets waiting on it start.
+
+## The merge Question
+
+Anything still open is a Question: a PR comment left open once Address PR comments is done with the PR, or a listed bot with no review `bot_wait` minutes after the PR opened. The options are **merge** or **park**, and for a silent bot **keep waiting**.
+
+While you are Away (see [[Questions]]), a Judgment answers it over the diff and the open items: it merges at or above the Wake floor and parks otherwise.
+
+A merge GitHub refuses parks the Ticket; unparking tries the merge again. A Ticket parked by the merge Question keeps its PR, and unparking asks again.
 
 ## Human-merge labels
 
-A label configured `human_merge` keeps its Tickets' PRs for a human, as `security`, `db` and `infra` ship. The built-in `orqa:human-merge` does the same on one Ticket. Such a PR carries the GitHub label `orqa:human-merge` and is never merged by the Orchestrator, even under Agent merge.
+A Ticket label configured `human_merge` keeps its Tickets' PRs for a human. The shipped `orqa:security`, `orqa:database` and `orqa:infra` are. The built-in `orqa:human-merge` does the same on one Ticket. Such a PR carries the GitHub label `orqa:human-merge`, and the Orchestrator never merges it, even under Agent merge. See [[Ticket Labels and Extra Review]].
 
-## No-review PRs
+## No-review pull requests
 
-The Release's version PR, or one whose every changed file is Markdown or a skill, carries the GitHub label `orqa:no-review`. `orqa init` writes the exclusion into the review bots' config (`.coderabbit.yaml`, Greptile's), so they skip it, and under Agent merge it merges once its checks are green.
+These PRs carry the GitHub label `orqa:no-review`, which the review bots are configured to skip:
+
+- the Release's version PR;
+- a Settings pull request;
+- a Brainstorm's docs pull request;
+- a Ticket's PR when the Ticket carries `orqa:no-review`;
+- a PR whose every changed file is Markdown or a skill.
+
+Under Agent merge a No-review pull request merges once its checks are green, unless a human must merge it. A Ticket's PR labelled only for its Markdown and skills loses the label when a later push changes other files, and then waits for the bots.
+
+The Setup wizard writes the exclusion into the bots' config: `"!orqa:no-review"` in `reviews.auto_review.labels` of `.coderabbit.yaml`, and `orqa:no-review` in `disabledLabels` of `greptile.json`, or of `.greptile/config.json` when the repo has one. A file it cannot edit is left as it is, and it says what to add by hand.
 
 ## Settings
 
-In `config.json`, on the Address PR comments page of `/config`:
+In `.orqadence/config.json`, on the Address PR comments page of `/config` under AGENT MERGE:
 
 | Key | Default | Meaning |
 |---|---|---|
-| `agent_merge` | off | The switch. Only with `address_pr_comments_auto` on; turning that off turns this off |
-| `review_bots` | none | Which bots the repo has: `coderabbit`, `greptile` |
-| `bot_wait` | 30 minutes | How long to wait for a listed bot before treating it as silent |
+| `agent_merge` | off | The switch. Refused while `address_pr_comments_auto` is off; turning that off turns this off |
+| `review_bots` | none | The bots the repo has: `coderabbit`, `greptile` |
+| `bot_wait` | 30 | Minutes to wait for a listed bot's review before the merge is a Question |
 
-`orqa init` asks "Merge Ticket PRs by themselves? (security, db and infra Tickets still wait for you)", Enter meaning no; yes asks which bots the repo has.
+Each can also be a Personal override for you alone. See [[Configuration]].
 
-## Release under Agent merge
+The Setup wizard's Interview asks whether Ticket PRs merge by themselves, and which review bots the repo has.
 
-The version PR carries `orqa:no-review`, merges on green and is tagged without the tag Question. See [[Release]].
+## The Release under Agent merge
+
+The version PR merges once its checks are green and is tagged without the tag Question. See [[Release]].

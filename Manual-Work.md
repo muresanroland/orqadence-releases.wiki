@@ -1,31 +1,33 @@
-# Manual Work (coming)
+# Manual Work
 
-> Planned: Epic `harness-a19`, 6 Tickets. See the [[Roadmap]].
-
-**Manual work** is something a code-editing Stage or a Brainstorm session needs done that it cannot do itself, above all anything that needs a credential: a CI secret, a third-party dashboard, a DNS record, a migration run against production. Unlike a Question, it asks for an action, not an answer.
+**Manual work** is something a code-editing Stage or a Brainstorm session needs done that it cannot do itself, above all anything that needs a credential: a repo secret or variable, a workflow run, a third-party dashboard, a cloud account, terraform against real state. Unlike a Question, it asks for an action, not an answer.
 
 ## What a session files
 
-A session loads the shipped `manual-work` skill (from mattpocock's wizard) and files an item under its run directory, `manual-work/<n>/`:
+A session loads the shipped `orqa-manual-work` skill (adapted from mattpocock's wizard skill) and files an item in its Run directory, `manual-work/<n>/`:
 
-- `manual-work.md`: Ticket, Stage, whether it blocks; then **What**, **Why**, **How** and **Report back** (the facts the session needs from you);
-- `wizard.sh` when the task suits a guided script you run;
-- `prompt.md` when it suits a separate agent session outside Orqadence.
+- `manual-work.md`, always: a first line naming the Ticket (or Waypoint), the Stage and whether it blocks, then **What**, **Why**, **How** and **Report back** (the facts the session needs from you, never a secret's value);
+- `wizard.sh` when the task suits a guided script you run: dashboards, secrets and logins;
+- `prompt.md` when it suits a separate agent session outside Orqadence that has your CLI logins.
 
-Claude sessions are denied `gh secret`, `gh variable` and `gh workflow run`, so those always become Manual work.
+The session writes every file and never does the work itself. Claude sessions are denied `gh secret`, `gh variable`, `gh workflow run` and `gh api` writes to repo settings, so a denied attempt always becomes Manual work. The Setup wizard's Tools step and Apply file their own items the same way, in `.orqadence-local/runs/setup/`.
 
 ## Blocking and non-blocking
 
-- **Blocking**: the session cannot go on without it. It ends with `STATUS: manual` and its Ticket waits on a Question titled `MANUAL WORK · <ticket> <Stage> · blocks`, showing What, Why, How and the folder. Options: **Done**, **Park**, or a line of your text with the facts, which counts as done. The facts go into the session's pane and it carries on. Under Away the Ticket parks, as a Stage's question does.
-- **Non-blocking**: the work goes on. A notice says an item was filed, the PR lists it under open Manual work, and it stays open until you mark it done, even after the PR merges.
+- **Blocking**: the session cannot go on without it. It writes `STATUS: manual` and the item's folder, and waits in its pane. Its Ticket waits on a **MANUAL WORK** Question showing What, Why, How and the folder. The options are **done**, **done, with facts of your own** (a line you type) and **park**. Your facts go into the session's pane as `Manual work <n> done: <facts>`, it carries on, and the item is marked done. Under Away the Ticket parks instead, as for a Stage's question.
+- **Non-blocking**: the work goes on. The pull request lists the item under open Manual work, and it stays open until you mark it done, even after the PR merges.
 
 ## `/manual-work`
 
-Opens a modal over every open item of every run directory: one row per item with its Ticket or Waypoint, What and folder, a checkbox, and **[Mark done]** and **[Close]**. A blocking item is shown but cannot be checked: only its Question marks it done. Mark done leaves a bd comment with the What on the Ticket and deletes the item's folder. It works with or without a live run.
+```
+/manual-work
+```
+
+Opens a modal over every open item in every Run directory: one row per item with its Ticket or Waypoint, What and folder, then **[ Mark done ]** and **[ Close ]**. Space checks a row; Enter adds a bd comment with each checked item's What and deletes its folder; Esc changes nothing. A blocking item shows but cannot be checked: its Question marks it done. It works with or without a live run.
 
 ## Where it shows
 
-- The Epic summary lists the Manual work not yet done.
-- The Fix and Address Stages get the open items as an input, so the PR body stays current.
-- On call rings for a blocking item, since it is a Question.
-- The Brainstorm's Waypoint and research sessions file items the same way, under the Waypoint's run directory.
+- The Fix, Rebase and Address PR comments Stages get the open items as an Input, so they never file one twice and the PR body stays current.
+- The Epic summary and the Brainstorm summary list the Manual work not yet done.
+- On call pushes a blocking item, since it is a Question. See [[On Call]].
+- A Brainstorm's Waypoint and research sessions file items in the Waypoint's Run directory, `.orqadence-local/runs/<waypoint>/`. See [[Brainstorm]].

@@ -17,8 +17,7 @@
 - [[Troubleshooting]]
 - [[Glossary]]
 
-**Coming**
-- [[Roadmap]]
+**Features**
 - [[Brainstorm]]
 - [[Ticket Labels and Extra Review]]
 - [[Manual Work]]
@@ -26,4 +25,7 @@
 - [[Agent Merge]]
 - [[Release]]
 - [[Graphify]]
+
+**Coming**
+- [[Roadmap]]
 - [[App Homes]]

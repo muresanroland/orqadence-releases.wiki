@@ -34,9 +34,11 @@ There is nothing to run by hand. To force a reinstall, run the install script ag
 
 | Command | What it does |
 |---|---|
-| `orqa` | Opens the Shell in the current Target repo. Needs `.orqadence-local/` to exist, which `orqa init` creates |
-| `orqa init` | Sets up the current repo as a Target repo: see [[Setting Up a Target Repo]] |
+| `orqa` | Opens the Shell in the current Target repo. In a folder not set up yet (no `.orqadence-local/`), it opens the Setup wizard instead: see [[Setting Up a Target Repo]] |
+| `orqa init [--force]` | Opens the Setup wizard; on a repo already set up, as a review of its setup. `--force` overwrites every Shipped skill, edited and kept ones too, in its Settings pull request |
 | `orqa --version` | Prints the version |
+
+The Setup wizard needs a terminal: with a piped input or output it refuses.
 
 Everything else is a slash command inside the Shell: see [[Shell Commands]].
 

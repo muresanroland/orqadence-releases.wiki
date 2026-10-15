@@ -1,10 +1,8 @@
-# Brainstorm (coming)
+# Brainstorm
 
-> Planned: Epic `harness-1n3`, 19 Tickets. It builds on [[Ticket Labels and Extra Review]], [[Manual Work]], [[Graphify]], [[On Call]] and [[Release]]. See the [[Roadmap]].
+A **Brainstorm** is planning work with you before anything is built. One session turns your idea into Tickets, or, when the work is big, into a **Map**: a beads epic holding where the work is headed, the decisions so far, and the open questions as **Waypoints**. Each Waypoint then gets a session of its own, the ones that need you one after another, the research ones alongside, until the last Waypoint writes the Epics that build what was decided.
 
-A **Brainstorm** is planning work with you before anything is built. One session turns your idea into Tickets, or, when the work is big, into a **Map**: a beads epic holding where the work is headed, the decisions so far, and the open questions as **Waypoints**. Each Waypoint then gets a session of its own, the ones that need you one after another, the research ones alongside, until the last Waypoint writes the Epic (or Epics) that build what was decided.
-
-It is Orqadence's own take on mattpocock's wayfinder, run from the Shell, beside any Epic or Ticket run.
+It is Orqadence's own take on mattpocock's wayfinder, run from the Shell beside any Epic or Ticket run. Only one Brainstorm is live at a time.
 
 ## Starting
 
@@ -12,57 +10,90 @@ It is Orqadence's own take on mattpocock's wayfinder, run from the Shell, beside
 /brainstorm
 ```
 
-Opens the **idea modal**, docked like a plan: "What is the idea? Paste or write it here", a multi-line input (Ctrl+J for a new line, pastes keep their newlines), and Ctrl+G to write it in your editor instead (`$VISUAL`, then `$EDITOR`, then `code -w`, `vi` or `nano`). **Start** creates an **Idea** in beads (labelled `brainstorm:idea`, in progress while charted) and a worktree on branch `brainstorm/<idea>`, then runs the **charting session** in a pane beside the Shell.
+Opens the **idea modal**: write or paste the idea (Ctrl+J for a new line, pastes keep their newlines), or press Ctrl+G to write it in your editor instead (`$VISUAL`, then `$EDITOR`, then `code -w`, `vi` or `nano`). **Start** creates the **Idea** in beads (labelled `brainstorm:idea`, in progress, titled by the text's first line), its worktree in `.orqadence-local/worktrees/<idea>` on a new branch `brainstorm/<idea>`, and its state in `.orqadence-local/brainstorms/<idea>/`, then runs the **charting session** in a pane beside the Shell. Esc or Cancel changes nothing. The Shell must run in a herdr pane: the session's pane splits it.
 
 ## Charting
 
-The `brainstorm-chart` session names the Destination with you first, then goes breadth-first, asking one question at a time through the App's own question tool. Two outcomes:
+The `orqa-brainstorm-chart` session names the Destination with you first, then goes breadth-first, asking one question at a time through the App's own question tool. It writes `chart.md`, its result file, and ends in one of two ways:
 
-- **Tickets**: the idea came out small. The session creates the Tickets in bd, with acceptance criteria and at most one Area label each, commits its doc changes and opens one docs PR when there are changes. The Shell opens a **Tickets modal**: a checkbox row per Ticket; **Start tickets** runs `/start-ticket` on the checked ones.
-- **A Map**: an epic labelled `brainstorm:map` with Destination, Notes, Decisions so far, Not yet specified and Out of scope, its Waypoints as children labelled `brainstorm:grilling`, `brainstorm:prototype`, `brainstorm:task` or `brainstorm:research`, and exactly one `brainstorm:epic` Waypoint blocked by every other. The Shell opens the **start-Map modal**: the Destination, the counts ("N Waypoints: a with you, b research, 1 writes the Epic"), a checkbox "start the research in the background", buttons **Start Map** and **Cancel**. Cancel keeps the Map; `/continue @<map>` starts it later.
+- **Tickets**: the idea came out small. The session creates the Tickets in bd, each with acceptance criteria and at most one Area label, or an Epic with a Ticket per area when the work spans areas. It commits its doc changes and opens one docs pull request when there are any. The Shell opens the **Tickets modal**: a checkbox row per Ticket, then **Start tickets**, which runs `/start-ticket` on the checked ones, and **Cancel**, which leaves them open in bd. Start tickets is refused while an Epic run is live, and until the docs pull request has merged.
+- **A Map**: an epic labelled `brainstorm:map` whose description holds the Destination, Notes, Decisions so far, Not yet specified and Out of scope. Its Waypoints are its children, each carrying one type label: `brainstorm:grilling` (a decision made with you, the default), `brainstorm:prototype` (a rough artifact to react to), `brainstorm:task` (work that must happen before a decision) or `brainstorm:research` (a fact found without you). Exactly one more, labelled `brainstorm:epic`, writes the Epics and is blocked by every other. The Shell opens the **start-Map modal**: the Destination, the Waypoints counted, a checkbox to start the research in the background, then **Start Map** and **Cancel**. Cancel keeps the Map, and `/continue-brainstorm @<map>` starts it later.
 
-The Idea closes naming what came out. Charting never fires research.
+The Idea closes naming what came out. Charting never starts research.
+
+### Proposed labels
+
+When no configured Ticket label fits a Ticket's type of work, the charting or Epic-writing session proposes one in a `LABEL:` line of its result and leaves the Ticket without an Area label. The **proposed-label modal** opens with a row per line. On each row you accept the label (written to config.json as an Area label with its guidance and skills, then put on its Tickets), pick a configured label in its place, or pick none. Only **Apply** writes config.json and bd; the session never does. **Cancel** keeps the lines in the Brainstorm's state, and `/continue-brainstorm @<idea>` or `@<map>` opens them again.
 
 ## The Waypoint loop
 
-While a Map is live and no session with you runs, Orqadence looks at the Map's frontier (`bd ready --parent <map>`) in map order and starts `brainstorm-waypoint` on the first Waypoint for you, in the Shell's own tab. The session claims the Waypoint, adds every closed Waypoint's decision to the Map, and works it:
+While a Map is live and no session with you runs, Orqadence takes the Map's frontier in Map order and starts `orqa-brainstorm-waypoint` on the first Waypoint for you, in a pane beside the Shell. The session claims the Waypoint, adds every closed Waypoint's decision to the Map, and works it:
 
 - **grilling**: asks you one question at a time, recommending an answer each time, until a decision is recorded;
-- **prototype**: builds a throwaway prototype in its own worktree on `prototype/<name>`, linked from the Waypoint;
-- **task**: a checklist you must do is filed as [[Manual Work]];
-- **research** (only when background research is off): loads `brainstorm-research` in the same session.
+- **prototype**: builds a throwaway prototype in a worktree of its own on a `prototype/` branch, linked from the Waypoint;
+- **task**: what you must do is filed as [[Manual Work]];
+- **research**, when background research is off: loads `orqa-brainstorm-research` in the same session.
 
-When the Waypoint closes, the Question **"<waypoint> closed. Next Waypoint?"** comes: **yes** (the next one, named), **no** (the Brainstorm stops, saved; `/continue @<map>` picks it up), or **yes with a prompt of your own**. `/continue @<waypoint>` starts a given Waypoint, refused when it is closed, blocked, the Epic-writing one, or research a background session is running.
+Each session writes `waypoint-<n>.md` as its result file. When the Waypoint closes, its pane closes and the Question **"<waypoint> closed. Next Waypoint?"** comes:
 
-Only one Brainstorm is live at a time. A session with you never Wakes: idle means it waits on you.
+- **yes**: the next one on the Map, named;
+- **no**: the Brainstorm stops, saved, and `/continue-brainstorm @<map>` picks it up;
+- **yes, with a prompt of your own** in place of the default.
+
+A session with you never Wakes and never times out: idle means it waits on you. It ends once its result checks out in bd, or when its pane or its agent is gone.
 
 ## Research in the background
 
-With the checkbox on, every `brainstorm:research` Waypoint that reaches the frontier starts in its own pane in the tab `research-<map>`, up to `max_research` at once (default 2, set on the Brainstorm page of `/config`). It runs `brainstorm-research`, records what it found on the Waypoint and closes it; the next session with you reads it. Only research runs without you: anything needing a credential or a human action is Manual work.
+With the checkbox on, every `brainstorm:research` Waypoint that reaches the frontier starts in its own pane in the herdr tab `research-<map>`, up to `max_research` at once (default 2, on the Brainstorm page of `/config`); the others wait in Map order. Each runs `orqa-brainstorm-research`: it writes its findings to `docs/research/<name>.md` on the Brainstorm branch, records the resolution on the Waypoint, closes it, and creates the Waypoints its findings raise. The next session with you reads what it found. Only research runs without you: anything needing a credential or a human action is Manual work.
 
-A research session that goes idle gets the ordinary Wake. Under Away, its Question parks it and frees the slot; `/continue @<waypoint>` resumes it.
+A research session is a Stage of the Brainstorm's own Orchestrator, so it gets the ordinary Wake. While you are Away its question parks it and frees the slot, and the other research goes on; `/continue-brainstorm @<waypoint>` resumes it, its Question first.
+
+## Continuing
+
+`/continue-brainstorm` takes one Brainstorm issue:
+
+| Form | Does |
+|---|---|
+| `/continue-brainstorm @<idea>` | Resumes a stopped charting |
+| `/continue-brainstorm @<map>` | Resumes research parked at a long usage limit, then opens the Map's Continue form, the start-Map modal with your last answer |
+| `/continue-brainstorm @<waypoint>` | Starts or resumes that Waypoint, or a Parked Research Waypoint's session; refused when it is closed, blocked, or the Epic-writing one |
+| `/continue-brainstorm @<idea>` or `@<map>` of a done Brainstorm | Opens its proposed labels not yet answered |
+
+Continuing another Brainstorm while one is live asks to stop the live one first. The commands that take Epics or Tickets refuse a Map, Waypoint or Idea and name `/continue-brainstorm`.
+
+Before a session starts, the Brainstorm branch is rebased on the default branch in its worktree, unless a research or Waypoint session of the Map is running. A rebase that conflicts is aborted and becomes a Question: resolve it yourself in the worktree and run the command again, or **carry on from the old base**.
 
 ## The end
 
-Once every other Waypoint is closed, `brainstorm-epic` runs: it writes the build Epics and their Tickets (asking which carry `orqa:release` when releases are on), commits the docs, opens the docs PR, and closes the Map naming the Epics. The Shell polls that PR; on its merge the input line suggests `/start-epic <first Epic>` as ghost text, which Tab fills in.
+Once every other Waypoint is closed, `orqa-brainstorm-epic` runs and writes `epic.md`. It writes the build Epics and their Tickets, each Epic blocked in bd on the earlier ones it builds on, so `/start-epic` takes them in order. With releases on, it asks which Epics carry `orqa:release`. It commits the docs, opens the docs pull request, and closes the Map naming the Epics. The Shell polls that PR and, under Agent merge, merges it once it is green and its head has held a minute. Until it merges, `/start-epic` and `/start-ticket` on its work are refused. Once it merges, the input line suggests `/start-epic <first Epic>` as ghost text, which Tab fills in.
 
-The **Brainstorm summary** opens: each Epic in build order with its Tickets and labels, then the Manual work not yet done, and **[Start Epic]**, disabled while another run is live or the docs PR is not merged. `/summary @<map>` opens it again.
+The **Brainstorm summary** opens: each Epic in build order with its Tickets and their labels, then the Manual work not yet done, and **[Start Epic]** and **[Close]**. Start Epic is refused while another run is live or the docs pull request is not merged. `/summary @<map>` opens it again, and so does `/summary` alone while there is no run to show.
+
+## Usage limits
+
+A limit on the session with you asks:
+
+- **pause**: the Brainstorm is Limited, and its session is told to continue at the reset;
+- **stop**: the Brainstorm ends, saved, and `/continue-brainstorm @<map>` resumes the session.
+
+Research is Limited like a Stage: no new research starts on that App until the reset, and a long limit parks it, saved, for `/continue-brainstorm @<map>`. See [[Usage Limits]].
 
 ## On the Shell
 
-- A **BRAINSTORM** box with a yellow border, right of TICKETS from 120 columns, groups the live Map's Waypoints: with you, researching, held, next, last. A charting Idea and every saved or done Brainstorm is one line with its state.
-- RECENT names a Waypoint `bsg.5 <title>`, so it is never taken for the Epic's Ticket 5. Everything the Brainstorm's is yellow.
-- `/continue @` lists Ideas and Maps; `@` offers them.
-- The `/config` **Brainstorm page** holds four rows with App, model and effort (`brainstorm_chart`, `brainstorm_waypoint`, `brainstorm_research`, `brainstorm_epic`) and `max_research`.
-- Usage limits: a limit on the session with you asks whether to pause or stop; research is Limited like a Stage.
-- The Brainstorm branch is rebased on `/continue`, with a Question when a conflict cannot keep both sides.
+- A **BRAINSTORM** box with a yellow border, right of TICKETS from 120 columns, groups the live Map's Waypoints: with you, researching, held, next and last. A charting Idea, and each saved or done Brainstorm, is one line with its state.
+- RECENT names a Waypoint by its id suffix and title, so it is never taken for a Ticket. Everything the Brainstorm's is yellow.
+- `@` after `/continue-brainstorm` lists the saved Maps and their Waypoints, the charting Ideas, and the done Brainstorms with labels to answer.
+- Brainstorm issues never appear in TICKETS and never enter the Pipeline.
+
+## In `/config`
+
+The **Brainstorm** page holds its four rows, `max_research` and Remote Control: see [[Configuration]].
 
 ## Skills
 
-Six Shipped skills, installed by `orqa init` and editable in the repo: `brainstorm-chart`, `brainstorm-waypoint` (with `LOGIC.md` and `UI.md` for prototypes), `brainstorm-research`, `brainstorm-epic`, and the two every session loads, `brainstorm-grilling` and `brainstorm-domain-modeling` (which writes `CONTEXT.md` and ADRs in the worktree). Ported from mattpocock's skills with attribution. None takes a Delegate skill.
+Six Shipped skills, installed by the Setup wizard and editable in the repo: `orqa-brainstorm-chart`, `orqa-brainstorm-waypoint` (with `LOGIC.md` and `UI.md` for prototypes), `orqa-brainstorm-research`, `orqa-brainstorm-epic`, and the two every session loads, `orqa-brainstorm-grilling` and `orqa-brainstorm-domain-modeling`, which writes `CONTEXT.md` and ADRs in the worktree. They are adapted from mattpocock's skills, with their licence. The Brainstorm's own jobs never take a Delegate skill; only the prose job, and working-mode for prototypes, use yours. See [[Skills]].
 
 ## Files
 
-- Brainstorm state: its own file in `.orqadence-local/brainstorms/<idea>/`, never in `state.json`.
-- Result files: `chart.md`, `waypoint-<n>.md`.
-- `brainstorm:*` issues never appear in TICKETS and never enter the Pipeline.
+- The Brainstorm's state and result files (`chart.md`, `waypoint-<n>.md`, `epic.md`): `.orqadence-local/brainstorms/<idea>/`, with `state.json` and the research's `research.json`. Never in the run's `state.json`.
+- Manual work a Waypoint files: `.orqadence-local/runs/<waypoint>/manual-work/`.
