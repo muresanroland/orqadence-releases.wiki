@@ -65,4 +65,4 @@ For a run carrying the Release label, the Epic summary opens only once the Relea
 
 Under [[Agent Merge]] the version PR merges once its checks are green and is tagged without the Question; only a tag that fails then asks.
 
-The [[Brainstorm]]'s session that writes the Epics asks which of them carry `orqa:release` when releases are on.
+When releases are on, the [[Brainstorm]] asks too. Charting that ends in Tickets asks whether the work ends in a Release, and on yes labels every Ticket, and their Epic when there is one, `orqa:release`. The session that writes a Map's Epics asks which of them carry it.

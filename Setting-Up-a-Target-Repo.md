@@ -40,9 +40,9 @@ Apply installs these in `.orqadence/skills/`, each linked from `.agents/skills/`
 - `orqa-code-graph`, which Implement loads when graphify is on and its worktree has a code graph;
 - `orqa-create-pr`, which the Fix Stage runs to open the pull request;
 - the Extra review skills `orqa-frontend-review`, `orqa-infra-review`, `orqa-db-review` and `orqa-contract-review`;
-- `orqa-address-pr-comments` and `orqa-resolving-merge-conflicts`, the PR comments and merge conflicts jobs' defaults;
+- `orqa-address-pr-comments`, `orqa-resolving-merge-conflicts` and `orqa-quality-review`, the PR comments, merge conflicts and quality jobs' defaults;
 - `orqa-manual-work`, which says how a session files [[Manual Work]];
-- the Brainstorm skills `orqa-brainstorm-chart`, `orqa-brainstorm-epic`, `orqa-brainstorm-waypoint` and `orqa-brainstorm-research`, and `orqa-brainstorm-grilling` and `orqa-brainstorm-domain-modeling`, which every Brainstorm skill loads;
+- the Brainstorm skills `orqa-brainstorm-chart`, `orqa-brainstorm-epic`, `orqa-brainstorm-waypoint`, `orqa-brainstorm-prototype` (which the waypoint skill loads for a prototype) and `orqa-brainstorm-research`, and `orqa-brainstorm-grilling` and `orqa-brainstorm-domain-modeling`, which every Brainstorm skill loads;
 - each job's default Delegate skill, pinned by commit: `orqa-tdd`, `orqa-code-review`, `orqa-ponytail`, `orqa-caveman` and `orqa-ponytail-review`;
 - with TypeSafe on, `orqa-typesafe-ai`.
 

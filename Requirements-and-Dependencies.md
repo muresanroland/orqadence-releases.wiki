@@ -165,6 +165,7 @@ The Setup wizard's Apply installs a default Delegate skill for each job the Stag
 | audit | `orqa-ponytail-review` | DietrichGebert/ponytail |
 | merge-conflicts | `orqa-resolving-merge-conflicts` | shipped with Orqadence |
 | pr-comments | `orqa-address-pr-comments` | shipped with Orqadence |
+| quality | `orqa-quality-review` | shipped with Orqadence |
 
 See [[Skills]] for what each job does and how to change the pick.
 

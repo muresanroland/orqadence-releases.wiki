@@ -12,6 +12,7 @@ Shipped by Orqadence and installed by the Setup wizard into `.orqadence/skills/`
 | `orqa-stage-review` | Review, and an Extra review: read-only, Findings with a severity |
 | `orqa-stage-moderate` | Debate: the Moderator, side A and side B, the over-engineering audit, the Verdict |
 | `orqa-stage-fix` | Fix: apply the fix items; on the last Round, open the PR |
+| `orqa-stage-quality` | Quality: judge the Ticket's diff for simplicity, fix and commit its presumptive blockers before the PR |
 | `orqa-stage-rebase` | Rebase: bring a conflicting PR back onto the default branch |
 | `orqa-stage-address-pr-comments` | Address PR comments: fix the approved PR comments and failing checks, answer the rest |
 | `orqa-create-pr` | Run by Fix: find and run the repo's checks, push, open the PR. Never merges |
@@ -30,10 +31,12 @@ Each Stage skill tells the session what to write in its **result file** in the T
 | `orqa-kubernetes` | One of `orqa:infra`'s skills, for Kubernetes work |
 | `orqa-address-pr-comments` | The pr-comments job's default Delegate skill |
 | `orqa-resolving-merge-conflicts` | The merge-conflicts job's default Delegate skill |
+| `orqa-quality-review` | The quality job's default Delegate skill: the Quality Stage's standards |
 | `orqa-manual-work` | How a session files [[Manual Work]] instead of doing it |
 | `orqa-code-graph` | How Implement finds its way through the worktree's code graph, when [[Graphify]] is on |
 | `orqa-brainstorm-chart` | [[Brainstorm]]: charts an Idea into Tickets or a Map |
 | `orqa-brainstorm-waypoint` | Works one Waypoint with you: grilling, a prototype or a task |
+| `orqa-brainstorm-prototype` | Builds a prototype Waypoint's prototype, with `LOGIC.md` and `UI.md` (per platform) beside it, and its `run-prototype.sh` |
 | `orqa-brainstorm-research` | Answers a Research Waypoint alone |
 | `orqa-brainstorm-epic` | Writes a Map's build Epics and opens the docs pull request |
 | `orqa-brainstorm-grilling`, `orqa-brainstorm-domain-modeling` | Loaded by every Brainstorm skill |
@@ -63,6 +66,7 @@ A Stage skill or Brainstorm skill delegates some jobs to a skill chosen per job 
 | audit | Debate side A | `orqa-ponytail-review` (DietrichGebert) | |
 | merge-conflicts | Rebase | `orqa-resolving-merge-conflicts` (shipped) | warpdotdev/common-skills resolve-merge-conflicts |
 | pr-comments | Address PR comments | `orqa-address-pr-comments` (shipped) | |
+| quality | Quality | `orqa-quality-review` (shipped) | DietrichGebert ponytail-review |
 
 The Brainstorm's own jobs, grilling, domain modeling, research and prototyping, never take a Delegate skill.
 

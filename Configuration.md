@@ -42,7 +42,7 @@ The Shell watches it while it is open. Under [[Agent Merge]] the Shell merges it
 
 ## Pages
 
-Fifteen pages, in this order on the left: **Plan + Implement**, **Review**, **Debate**, **Fix**, **Rebase**, **Address PR comments**, **Release**, then, after a rule, **Apps**, **Skills**, **Labels**, **TypeSafe**, **Run**, **On call**, **graphify** and **Brainstorm**.
+Sixteen pages, in this order on the left: **Plan + Implement**, **Review**, **Debate**, **Fix**, **Quality**, **Rebase**, **Address PR comments**, **Release**, then, after a rule, **Apps**, **Skills**, **Labels**, **TypeSafe**, **Run**, **On call**, **graphify** and **Brainstorm**.
 
 ### The Stage pages
 
@@ -57,12 +57,13 @@ Each row has an App, a model and an effort:
 | Debate side A | `side_a` | Debate | claude | Argues each Finding, headless; also runs the over-engineering audit |
 | Debate side B | `side_b` | Debate | codex | Argues each Finding, headless, on a model from another family than side A |
 | Fix | `fix` | Fix | claude | Fixes the Findings to fix, then opens the PR |
+| Quality | `quality` | Quality | claude | Judges the Ticket's diff for simplicity, by its quality job's Delegate skill (`orqa-quality-review` by default), and fixes its presumptive blockers in the worktree, before the PR opens. The page's switch, `quality_on` at the top of `config.json`, is off by default; a Target repo needs `orqa-stage-quality` on its default branch before turning it on |
 | Rebase | `rebase` | Rebase | claude | Rebases a PR that conflicts with main, keeping both sides' intent or asking you |
 | Address PR comments | `address_pr_comments` | Address PR comments | claude | Fixes a PR's comments and failing checks, and pushes to the same PR |
 
 Model and effort default to `default`, the App's own. On codex only Implement, the Review, Review if limited and the Debate's sides can run; every other App runs every row.
 
-Each Stage's page also picks the **Delegate skill** for each of its jobs: test-first, self-review, working-mode and prose on Plan + Implement, review on Review, audit on Debate, merge-conflicts on Rebase, and pr-comments on Address PR comments. The pick is saved in `.orqadence/skills.json`, the Skill manifest, and reaches Tickets once it is merged on their base. See [[Skills]].
+Each Stage's page also picks the **Delegate skill** for each of its jobs: test-first, self-review, working-mode and prose on Plan + Implement, review on Review, audit on Debate, quality on Quality, merge-conflicts on Rebase, and pr-comments on Address PR comments. The pick is saved in `.orqadence/skills.json`, the Skill manifest, and reaches Tickets once it is merged on their base. See [[Skills]].
 
 The **Rebase** page also holds "Rebase PRs that conflict with main by themselves?" (`rebase_auto`). The **Address PR comments** page holds "Open PR comments and failing checks for approval by themselves?" (`address_pr_comments_auto`), the approval modal's countdown minutes (`address_pr_comments_countdown`, 0 waits) and the runs per PR (`address_pr_comments_runs`), then, under **AGENT MERGE**:
 

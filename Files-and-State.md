@@ -24,6 +24,7 @@ Made by the Setup wizard with a `.gitignore` of `*` inside. What depends on the 
 | `saved/` | The **Saved runs**, one per run stopped before it ended, until each ends |
 | `lock` | One run per Target repo |
 | `runs/<ticket>/` | The Ticket's **Run directory**: each Stage's result files (`implement.md`, `review-<round>.md`, `verdict-<round>.md`, `fix-<round>.md`), the approved `plan.md`, the diffs and the Debate transcripts, all flat text, and `manual-work/<n>/` for each Manual work item. It doubles as the Review's sandbox, so build scratch lands there too, pruned when the PR opens |
+| `manual-work/<id>/` | Open **Manual work** of a concluded Ticket, Waypoint or Setup wizard (`setup`), one `<n>/` folder per item, moved from its Run directory; Mark done deletes it |
 | `worktrees/<ticket>/` | One git worktree per Ticket, removed when its PR merges; the branch is kept. A Brainstorm's worktree is `worktrees/<idea>/` |
 | `brainstorms/<idea>/` | A Brainstorm's own state (`state.json`) and its research (`research.json`), never in the run's `state.json` |
 | `cache/<label>/` | What a label's Extra review `fetch.sh` cached, such as infra's providers and modules |

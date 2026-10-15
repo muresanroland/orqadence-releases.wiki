@@ -16,7 +16,7 @@ Opens the **idea modal**: write or paste the idea (Ctrl+J for a new line, pastes
 
 The `orqa-brainstorm-chart` session names the Destination with you first, then goes breadth-first, asking one question at a time through the App's own question tool. It writes `chart.md`, its result file, and ends in one of two ways:
 
-- **Tickets**: the idea came out small. The session creates the Tickets in bd, each with acceptance criteria and at most one Area label, or an Epic with a Ticket per area when the work spans areas. It commits its doc changes and opens one docs pull request when there are any. The Shell opens the **Tickets modal**: a checkbox row per Ticket, then **Start tickets**, which runs `/start-ticket` on the checked ones, and **Cancel**, which leaves them open in bd. Start tickets is refused while an Epic run is live, and until the docs pull request has merged.
+- **Tickets**: the idea came out small. The session creates the Tickets in bd, each with acceptance criteria and at most one Area label, or an Epic with a Ticket per area when the work spans areas. With releases on, it asks whether the work ends in a Release, yes by default, and on yes labels every Ticket, and the Epic, `orqa:release`. It commits its doc changes and opens one docs pull request when there are any. The Shell opens the **Tickets modal**: a checkbox row per Ticket, then **Start tickets**, which runs `/start-ticket` on the checked ones, and **Cancel**, which leaves them open in bd. Start tickets is refused while an Epic run is live, and until the docs pull request has merged.
 - **A Map**: an epic labelled `brainstorm:map` whose description holds the Destination, Notes, Decisions so far, Not yet specified and Out of scope. Its Waypoints are its children, each carrying one type label: `brainstorm:grilling` (a decision made with you, the default), `brainstorm:prototype` (a rough artifact to react to), `brainstorm:task` (work that must happen before a decision) or `brainstorm:research` (a fact found without you). Exactly one more, labelled `brainstorm:epic`, writes the Epics and is blocked by every other. The Shell opens the **start-Map modal**: the Destination, the Waypoints counted, a checkbox to start the research in the background, then **Start Map** and **Cancel**. Cancel keeps the Map, and `/continue-brainstorm @<map>` starts it later.
 
 The Idea closes naming what came out. Charting never starts research.
@@ -30,7 +30,7 @@ When no configured Ticket label fits a Ticket's type of work, the charting or Ep
 While a Map is live and no session with you runs, Orqadence takes the Map's frontier in Map order and starts `orqa-brainstorm-waypoint` on the first Waypoint for you, in a pane beside the Shell. The session claims the Waypoint, adds every closed Waypoint's decision to the Map, and works it:
 
 - **grilling**: asks you one question at a time, recommending an answer each time, until a decision is recorded;
-- **prototype**: builds a throwaway prototype in a worktree of its own on a `prototype/` branch, linked from the Waypoint;
+- **prototype**: loads `orqa-brainstorm-prototype`, which builds a throwaway prototype in a worktree of its own on a `prototype/<idea>-<name>` branch. The branch commits a `run-prototype.sh` that installs what it needs and starts the prototype; the session runs it in the herdr tab `proto-<name>`, so you switch tabs instead of typing. A UI prototype's variants switch with ← and → (Ctrl+N and Ctrl+P where the arrows move a cursor), on the web, desktop, mobile, a TUI or a CLI alike. The Waypoint's comment holds the one-line run, and once it closes, `/prototype @<waypoint>` runs it again in a tab;
 - **task**: what you must do is filed as [[Manual Work]];
 - **research**, when background research is off: loads `orqa-brainstorm-research` in the same session.
 
@@ -91,7 +91,7 @@ The **Brainstorm** page holds its four rows, `max_research` and Remote Control: 
 
 ## Skills
 
-Six Shipped skills, installed by the Setup wizard and editable in the repo: `orqa-brainstorm-chart`, `orqa-brainstorm-waypoint` (with `LOGIC.md` and `UI.md` for prototypes), `orqa-brainstorm-research`, `orqa-brainstorm-epic`, and the two every session loads, `orqa-brainstorm-grilling` and `orqa-brainstorm-domain-modeling`, which writes `CONTEXT.md` and ADRs in the worktree. They are adapted from mattpocock's skills, with their licence. The Brainstorm's own jobs never take a Delegate skill; only the prose job, and working-mode for prototypes, use yours. See [[Skills]].
+Seven Shipped skills, installed by the Setup wizard and editable in the repo: `orqa-brainstorm-chart`, `orqa-brainstorm-waypoint`, `orqa-brainstorm-prototype` (with `LOGIC.md` and `UI.md`), `orqa-brainstorm-research`, `orqa-brainstorm-epic`, and the two every session loads, `orqa-brainstorm-grilling` and `orqa-brainstorm-domain-modeling`, which writes `CONTEXT.md` and ADRs in the worktree. They are adapted from mattpocock's skills, with their licence. The Brainstorm's own jobs never take a Delegate skill; only the prose job, and working-mode for prototypes, use yours. See [[Skills]].
 
 ## Files
 

@@ -12,6 +12,7 @@ Type `/` in the Shell to see this list and filter it. Arguments in `<>` are requ
 | `/unpark-ticket <ticket>…` | Unpark Parked Tickets of the live run (`/unpark-ticket @a @b`), each at its Stage. Their next Questions come to you first, in the order named, and Away turns off. Past `max_tickets` the rest wait for a slot |
 | `/continue-brainstorm <id>` | Resume a Brainstorm: `@<idea>` its stopped charting, `@<map>` the Map (its parked research, then its Continue form), `@<waypoint>` that Waypoint; a done Brainstorm's `@<idea>` or `@<map>` opens its unanswered proposed labels. See [[Brainstorm]] |
 | `/brainstorm` | Open the idea modal to chart an idea into Tickets or a Map, with you. See [[Brainstorm]] |
+| `/prototype <waypoint>` | Run a Brainstorm prototype again, after its Waypoint closed: its branch checked out in a worktree and its `run-prototype.sh` run in the herdr tab `proto-<name>`. A worktree it added goes when the tab closes or the Brainstorm is done. See [[Brainstorm]] |
 | `/stop-work` | Stop the run. Agent panes keep running and the run is kept as a Saved run |
 | `/retry <ticket>` | Rerun the Ticket's Stage in a fresh session |
 | `/park <ticket>` | Take the Ticket out to wait for you; the others keep going |

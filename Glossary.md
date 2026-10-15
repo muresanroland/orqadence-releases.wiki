@@ -54,7 +54,7 @@ The vocabulary, from the repo's `CONTEXT.md`.
 
 **Phase**: where a Ticket is in its run: queued, in its Pipeline at a Stage, its PR open, back at its Rebase or Address PR comments, Parked, or merged. A Parked Ticket's Phase says where it was parked from, which is where unparking takes it back.
 
-**Pipeline**: the fixed sequence of Stages every Ticket passes through: Implement, Review, Debate, Fix, then a PR, plus an Extra review when its Area label carries one.
+**Pipeline**: the fixed sequence of Stages every Ticket passes through: Implement, Review, Debate, Fix, then a PR, plus an Extra review when its Area label carries one, and the Quality Stage before the PR when it is on.
 
 **Stage**: one step of the Pipeline, carried out by a fresh agent session in its own pane.
 

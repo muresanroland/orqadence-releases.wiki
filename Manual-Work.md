@@ -17,13 +17,22 @@ The session writes every file and never does the work itself. Claude sessions ar
 - **Blocking**: the session cannot go on without it. It writes `STATUS: manual` and the item's folder, and waits in its pane. Its Ticket waits on a **MANUAL WORK** Question showing What, Why, How and the folder. The options are **done**, **done, with facts of your own** (a line you type) and **park**. Your facts go into the session's pane as `Manual work <n> done: <facts>`, it carries on, and the item is marked done. Under Away the Ticket parks instead, as for a Stage's question.
 - **Non-blocking**: the work goes on. The pull request lists the item under open Manual work, and it stays open until you mark it done, even after the PR merges.
 
+## Where it lives
+
+An item is filed in its Run directory, `.orqadence-local/runs/<id>/manual-work/<n>/`. Once its work is concluded it moves, folder and all, to `.orqadence-local/manual-work/<id>/<n>/`, so the open items of finished work sit in one place you can browse. It moves when all of these hold:
+
+- its Ticket or Waypoint is closed in bd (a Ticket closes when its PR merges); for the Setup wizard's items, under `setup`, the wizard has finished;
+- no open bd issue is blocked by that Ticket.
+
+Orqadence checks when it closes a merged Ticket and each time the Shell opens; an item held back moves at a later check. An item that would take a number already used there gets the next free one.
+
 ## `/manual-work`
 
 ```
 /manual-work
 ```
 
-Opens a modal over every open item in every Run directory: one row per item with its Ticket or Waypoint, What and folder, then **[ Mark done ]** and **[ Close ]**. Space checks a row; Enter adds a bd comment with each checked item's What and deletes its folder; Esc changes nothing. A blocking item shows but cannot be checked: its Question marks it done. It works with or without a live run.
+Opens a modal over every open item, in a Run directory or moved: one row per item with its Ticket or Waypoint, What and folder, then **[ Mark done ]** and **[ Close ]**. Space checks a row; Enter adds a bd comment with each checked item's What and deletes its folder; Esc changes nothing. A blocking item shows but cannot be checked: its Question marks it done. It works with or without a live run.
 
 ## Where it shows
 
